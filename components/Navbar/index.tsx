@@ -1,0 +1,67 @@
+
+"use client";
+
+import { navigationLinks } from "@/data/navbar";
+import Link from "next/link";
+import Logo from "../Logo";
+import { MobileNavigation } from "../MobileNavigation";
+import { usePathname } from "next/navigation";
+
+const Navbar = () => {
+  const pathname = usePathname();
+
+  return (
+    <nav className="flex w-full items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+
+      {/* Logo */}
+      <div className="shrink-0">
+        <Logo />
+      </div>
+
+      {/* Desktop navigation */}
+      <div className="hidden lg:block">
+        <ul className="flex items-center gap-5 text-sm font-semibold tracking-wider xl:gap-8 xl:text-base">
+
+          {navigationLinks.map((link) => {
+            const isActive = pathname === link.href;
+
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className={`
+                    relative inline-block uppercase transition-all duration-300
+                    ${
+                      link.name === "Log in" ||
+                      link.name === "Start for free"
+                        ? link.className
+                        : `
+                          ${link.className}
+                          ${
+                            isActive
+                              ? "font-bold text-[#F9A8D4] hover:text-white"
+                              : "text-neutral-400 hover:text-white"
+                          }
+                        `
+                    }
+                  `}
+                >
+                  {link.name}
+                </Link>
+              </li>
+            );
+          })}
+
+        </ul>
+      </div>
+
+      {/* Mobile and tablet navigation */}
+      <div className="block lg:hidden">
+        <MobileNavigation links={navigationLinks} />
+      </div>
+
+    </nav>
+  );
+};
+
+export default Navbar;
