@@ -1,6 +1,8 @@
+
+import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 
-export default async function UsersPage() {
+async function UsersList() {
   const supabase = await createClient();
 
   const { data: users, error } = await supabase
@@ -21,5 +23,13 @@ export default async function UsersPage() {
         </div>
       ))}
     </div>
+  );
+}
+
+export default function UsersPage() {
+  return (
+    <Suspense fallback={<p>Loading users...</p>}>
+      <UsersList />
+    </Suspense>
   );
 }
