@@ -1,19 +1,53 @@
-
 "use client";
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const router = useRouter();
+  const supabase = createClient();
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Connect your account creation/authentication here
-    console.log({ username, email, password });
+    setLoading(true);
+    setError("");
+    setSuccess("");
+
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: username,
+        },
+      },
+    });
+
+    setLoading(false);
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    if (data.session) {
+      router.push("/dashboard");
+      router.refresh();
+    } else {
+      setSuccess(
+        "Account created! Please check your email to confirm your account.",
+      );
+    }
   };
 
   const inputStyles =
@@ -23,9 +57,7 @@ export default function SignupPage() {
     <main className="flex min-h-screen items-center justify-center bg-[#08070D] px-6 py-12">
       <div className="w-full max-w-3xl">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white">
-            Create your account
-          </h1>
+          <h1 className="text-3xl font-bold text-white">Create your account</h1>
 
           <p className="mt-3 text-sm text-neutral-400">
             Save your calculations and access them anytime, anywhere.
@@ -36,7 +68,6 @@ export default function SignupPage() {
           onSubmit={handleSubmit}
           className="space-y-5 rounded-2xl border border-white/10 bg-white/[0.03] p-8"
         >
-          {/* Username */}
           <div>
             <label className="mb-2 block text-sm text-neutral-300">
               Username
@@ -53,7 +84,6 @@ export default function SignupPage() {
             />
           </div>
 
-          {/* Email */}
           <div>
             <label className="mb-2 block text-sm text-neutral-300">
               Email address
@@ -70,7 +100,6 @@ export default function SignupPage() {
             />
           </div>
 
-          {/* Password */}
           <div>
             <label className="mb-2 block text-sm text-neutral-300">
               Password
@@ -82,21 +111,24 @@ export default function SignupPage() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a password"
               autoComplete="new-password"
-              minLength={8}
+              minLength={6}
               required
               className={inputStyles}
             />
           </div>
 
-          {/* Submit */}
+          {error && <p className="text-sm text-red-400">{error}</p>}
+
+          {success && <p className="text-sm text-green-400">{success}</p>}
+
           <button
             type="submit"
-            className="w-full rounded-lg bg-purple-300 py-3 font-semibold text-purple-950 transition-colors hover:bg-purple-200"
+            disabled={loading}
+            className="w-full rounded-lg bg-purple-300 py-3 font-semibold text-purple-950 transition-colors hover:bg-purple-200 disabled:opacity-50"
           >
-            Create account
+            {loading ? "Creating account..." : "Create account"}
           </button>
 
-          {/* Login link */}
           <p className="text-center text-sm text-neutral-400">
             Already have an account?{" "}
             <Link
