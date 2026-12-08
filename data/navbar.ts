@@ -1,25 +1,22 @@
-import { NavigationLink } from "@/types/navigationLinks";
 
+import { NavigationLink } from "@/types/navigationLinks";
 
 export const navigationLinks: NavigationLink[] = [
   {
     href: "/",
     name: "Home",
     className: "transition-colors hover:text-neutral-950",
-  
   },
   {
-    href: "/loans",
+    href: "/dashboard",
     name: "Loans",
     className: "transition-colors hover:text-neutral-950",
   },
   {
-    href: "/loan-calculator",
-    name: "Loan Calculator",
-    className:"transition-colors hover:text-neutral-950",
- 
+    href: "/financial-guide",
+    name: "Financial Guides",
+    className: "transition-colors hover:text-neutral-950",
   },
-
   {
     href: "/tax-calculator",
     name: "Tax Calculator",
@@ -30,8 +27,7 @@ export const navigationLinks: NavigationLink[] = [
     name: "About Us",
     className: "transition-colors hover:text-neutral-950",
   },
-
-   {
+  {
     href: "/auth/login",
     name: "Log in",
     className:
@@ -44,4 +40,3 @@ export const navigationLinks: NavigationLink[] = [
       "rounded-full bg-purple-300 px-5 py-2.5 font-semibold text-purple-950 shadow-md shadow-purple-500/20 transition-all hover:scale-105 hover:bg-purple-200",
   },
 ];
-

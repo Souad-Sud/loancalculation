@@ -1,65 +1,12 @@
-
 import Link from "next/link";
-
-const faces = [
-  {
-    side: "front",
-    number: "01",
-    title: "LOAN AMOUNT",
-    value: "€25,000",
-    description: "Your borrowing power",
-    symbol: "€",
-  },
-  {
-    side: "back",
-    number: "02",
-    title: "INTEREST RATE",
-    value: "4.5%",
-    description: "Annual interest rate",
-    symbol: "%",
-  },
-  {
-    side: "right",
-    number: "03",
-    title: "MONTHLY PAYMENT",
-    value: "$485.32",
-    description: "Estimated repayment",
-    symbol: "$",
-  },
-  {
-    side: "left",
-    number: "04",
-    title: "TAX ESTIMATE",
-    value: "£1,250",
-    description: "Illustrative tax amount",
-    symbol: "£",
-  },
-  {
-    side: "top",
-    number: "05",
-    title: "GLOBAL CURRENCY",
-    value: "$ € £ ¥",
-    description: "Money around the world",
-    symbol: "↗",
-  },
-  {
-    side: "bottom",
-    number: "06",
-    title: "MATH FORMULA",
-    value: "P × r × t",
-    description: "Simple interest formula",
-    symbol: "∑",
-  },
-] as const;
+import {faces} from "@/data/cube-face";
 
 export default function CubeAnimation() {
   return (
     <section className="finance-section">
       <div className="finance-hero">
-
         {/* LEFT: INTRODUCTION */}
         <div className="finance-intro">
-
           <span className="finance-eyebrow">
             <span className="eyebrow-dot" />
             SMARTER FINANCIAL DECISIONS
@@ -72,22 +19,19 @@ export default function CubeAnimation() {
           </h1>
 
           <p>
-            Take control of your finances with a smarter way to
-            calculate your loan. Explore your options, understand
-            your payments, and make confident decisions.
+            Take control of your finances with a smarter way to calculate your
+            loan. Explore your options, understand your payments, and make
+            confident decisions.
           </p>
 
           <div className="finance-actions">
-            <Link href="/calculator" className="finance-button">
+            <Link href="/dashboard" className="finance-button">
               Calculate your loan
               <span className="button-arrow">↗</span>
             </Link>
 
-            <span className="finance-note">
-              Simple · Fast · Transparent
-            </span>
+            <span className="finance-note">Simple · Fast · Transparent</span>
           </div>
-
         </div>
 
         {/* RIGHT: 3D CUBE */}
@@ -100,11 +44,7 @@ export default function CubeAnimation() {
 
           <div className="cube">
             {faces.map((face) => (
-              <div
-                key={face.side}
-                className={`cube-face cube-${face.side}`}
-              >
-
+              <div key={face.side} className={`cube-face cube-${face.side}`}>
                 <div className="flex items-center justify-between">
                   <span className="text-4xl font-bold text-[#F9A8D4]">
                     {face.symbol}
@@ -134,15 +74,12 @@ export default function CubeAnimation() {
 
                   <span className="h-2 w-2 rounded-full bg-[#F9A8D4] shadow-[0_0_14px_#F9A8D4]" />
                 </div>
-
               </div>
             ))}
           </div>
 
           <div className="cube-shadow" />
-
         </div>
-
       </div>
     </section>
   );
