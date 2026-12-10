@@ -21,11 +21,11 @@ const NavbarContent = () => {
       {/* Desktop navigation */}
       <div className="hidden lg:block">
         <ul className="flex items-center gap-5 text-sm font-semibold tracking-wider xl:gap-8 xl:text-base">
-          {navigationLinks.map((link) => {
+          {navigationLinks.map((link, index) => {
             const isActive = pathname === link.href;
 
             return (
-              <li key={link.href}>
+              <li key={`${link.href}-${index}`}>
                 <Link
                   href={link.href}
                   className={`

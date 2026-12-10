@@ -9,6 +9,7 @@ import {
   Zap,
   Landmark,
   ArrowUpRight,
+  ShieldAlert,
 } from "lucide-react";
 
 const calculators = [
@@ -23,6 +24,12 @@ const calculators = [
     description: "Calculate the money you need to buy a home.",
     href: "/dashboard/calculators/down-payment",
     icon: Wallet,
+  },
+    {
+    title: "Risks",
+    description: "financial risks that you may face when taking out loans to buy houses, cars, or land",
+    href: "/dashboard/calculators/risks",
+    icon: ShieldAlert,
   },
   {
     title: "Mortgage",

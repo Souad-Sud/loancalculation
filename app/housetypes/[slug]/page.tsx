@@ -1,8 +1,15 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { housetype } from "@/data/house-type";
+
+// Generate all house slugs at build time
+export function generateStaticParams() {
+  return housetype.map((house) => ({
+    slug: house.slug,
+  }));
+}
 
 type Props = {
   params: Promise<{
@@ -10,12 +17,26 @@ type Props = {
   }>;
 };
 
-export default async function HouseTypeDetails({ params }: Props) {
+// Page component
+export default function HouseTypeDetails({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-neutral-950 text-white">
+          Loading house details...
+        </div>
+      }
+    >
+      <HouseTypeContent params={params} />
+    </Suspense>
+  );
+}
+
+// Async content component
+async function HouseTypeContent({ params }: Props) {
   const { slug } = await params;
 
-  const house = housetype.find(
-    (item) => item.slug === slug
-  );
+  const house = housetype.find((item) => item.slug === slug);
 
   if (!house) {
     notFound();
@@ -24,9 +45,8 @@ export default async function HouseTypeDetails({ params }: Props) {
   return (
     <main className="min-h-screen bg-neutral-950 px-6 py-16">
       <article className="mx-auto max-w-5xl">
-
         <Link
-          href="/financial-guide"
+          href="/financial-guide/explore-houses"
           className="mb-8 inline-flex items-center gap-2 text-sm text-pink-400 hover:text-pink-300"
         >
           ← Back to financial guides
@@ -56,7 +76,6 @@ export default async function HouseTypeDetails({ params }: Props) {
             {house.description}
           </p>
         </div>
-
       </article>
     </main>
   );

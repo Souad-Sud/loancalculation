@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -63,12 +62,12 @@ export const MobileNavigation = ({ links }: MobileNavigationProps) => {
           </div>
 
           <ul className="flex flex-col gap-1">
-            {links.map((link) => {
+            {links.map((link, index) => {
               const isActive = pathname === link.href;
               const isCalculator = link.href === "/loan-calculator";
 
               return (
-                <li key={link.href}>
+                <li key={`${link.href}-${index}`}>
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
@@ -89,9 +88,7 @@ export const MobileNavigation = ({ links }: MobileNavigationProps) => {
                   >
                     <span>{link.name}</span>
 
-                    {isCalculator && (
-                      <span aria-hidden="true">↗</span>
-                    )}
+                    {isCalculator && <span aria-hidden="true">↗</span>}
                   </Link>
                 </li>
               );

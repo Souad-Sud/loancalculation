@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-  ],
+, "components/Risks/RisksIntro", "components/Risks/RisksTypes"  ],
   "exclude": ["node_modules"]
 }

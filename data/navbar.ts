@@ -34,7 +34,7 @@ export const navigationLinks: NavigationLink[] = [
       "rounded-full border border-purple-300 px-5 py-2.5 text-purple-300 transition-all hover:bg-purple-300/10 hover:text-purple-200",
   },
   {
-    href: "/start-your-counting",
+    href: "/dashboard",
     name: "Start for free",
     className:
       "rounded-full bg-purple-300 px-5 py-2.5 font-semibold text-purple-950 shadow-md shadow-purple-500/20 transition-all hover:scale-105 hover:bg-purple-200",
