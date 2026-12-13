@@ -1,67 +1,8 @@
 
+import { calculators } from "@/data/dashboard-calculation";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import {
-  Wallet,
-  House,
-  Percent,
-  TrendingDown,
-  CalendarDays,
-  Zap,
-  Landmark,
-  ArrowUpRight,
-  ShieldAlert,
-} from "lucide-react";
 
-const calculators = [
-  {
-    title: "Interest Rate",
-    description: "Calculate your monthly interest.",
-    href: "/dashboard/calculators/interest-rate",
-    icon: Percent,
-  },
-  {
-    title: "Down Payment",
-    description: "Calculate the money you need to buy a home.",
-    href: "/dashboard/calculators/down-payment",
-    icon: Wallet,
-  },
-    {
-    title: "Risks",
-    description: "financial risks that you may face when taking out loans to buy houses, cars, or land",
-    href: "/dashboard/calculators/risks",
-    icon: ShieldAlert,
-  },
-  {
-    title: "Mortgage",
-    description: "Calculate your mortgage and loan amount.",
-    href: "/dashboard/calculators/mortgage",
-    icon: House,
-  },
-  {
-    title: "Amortization",
-    description: "Calculate your monthly repayments.",
-    href: "/dashboard/calculators/amortization",
-    icon: TrendingDown,
-  },
-  {
-    title: "Monthly Cost",
-    description: "Estimate your total monthly housing costs.",
-    href: "/dashboard/calculators/monthly-cost",
-    icon: CalendarDays,
-  },
-  {
-    title: "Operating Cost",
-    description: "Calculate electricity, heating and other expenses.",
-    href: "/dashboard/calculators/operating-cost",
-    icon: Zap,
-  },
-  {
-    title: "Bank Comparison",
-    description: "Compare mortgage offers from different banks.",
-    href: "/dashboard/calculators/bank-comparison",
-    icon: Landmark,
-  },
-];
 
 export default function DashboardPage() {
   return (
