@@ -21,7 +21,7 @@ const Footer = () => {
           </Link>
 
           <Link
-            href="/about"
+            href="/about-us"
             className="transition-colors hover:text-[#F9A8D4]"
           >
             About

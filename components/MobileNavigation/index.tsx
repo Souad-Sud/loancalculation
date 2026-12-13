@@ -7,9 +7,17 @@ import type { NavigationLink } from "@/types/navigationLinks";
 
 type MobileNavigationProps = {
   links: NavigationLink[];
+  accountHref: string;
+  accountLabel: string;
+  isLoggedIn: boolean;
 };
 
-export const MobileNavigation = ({ links }: MobileNavigationProps) => {
+export const MobileNavigation = ({
+  links,
+  accountHref,
+  accountLabel,
+  isLoggedIn,
+}: MobileNavigationProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
 
@@ -87,12 +95,30 @@ export const MobileNavigation = ({ links }: MobileNavigationProps) => {
                     }
                   >
                     <span>{link.name}</span>
-
                     {isCalculator && <span aria-hidden="true">↗</span>}
                   </Link>
                 </li>
               );
             })}
+
+            {/* PROFILE OR ADMIN */}
+            {isLoggedIn && (
+              <li>
+                <Link
+                  href={accountHref}
+                  onClick={() => setIsOpen(false)}
+                  aria-current={pathname === accountHref ? "page" : undefined}
+                  className={`mt-2 flex items-center justify-between rounded-xl px-4 py-3 font-bold transition ${
+                    pathname === accountHref
+                      ? "bg-pink-400 text-white"
+                      : "bg-purple-700 text-white hover:bg-pink-400"
+                  }`}
+                >
+                  <span>{accountLabel}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </li>
+            )}
           </ul>
 
           <div className="mt-3 border-t border-white/10 px-4 pt-3">

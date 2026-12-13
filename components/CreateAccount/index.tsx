@@ -41,11 +41,11 @@ export default function SignupPage() {
     }
 
     if (data.session) {
-      router.push("/dashboard");
+      router.push("/profile");
       router.refresh();
     } else {
       setSuccess(
-        "Account created! Please check your email to confirm your account.",
+        "Account created!.",
       );
     }
   };
