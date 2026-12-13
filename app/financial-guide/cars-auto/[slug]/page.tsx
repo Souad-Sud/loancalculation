@@ -3,6 +3,7 @@ import { carGuides } from "@/data/cars-guide";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -14,7 +15,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function CarGuidePage({ params }: Props) {
+async function CarGuideContent({ params }: Props) {
   const { slug } = await params;
   const guide = carGuides[slug];
 
@@ -23,7 +24,7 @@ export default async function CarGuidePage({ params }: Props) {
   }
 
   return (
-    <main className="min-h-screen  text-white">
+    <main className="min-h-screen text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 
         {/* Breadcrumb */}
@@ -42,7 +43,6 @@ export default async function CarGuidePage({ params }: Props) {
 
         {/* Hero Section */}
         <section className="grid items-center gap-10 lg:grid-cols-2">
-
           <div>
             <span className="inline-flex rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-400">
               Cars & Auto Financing
@@ -76,7 +76,6 @@ export default async function CarGuidePage({ params }: Props) {
 
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/50 to-transparent" />
           </div>
-
         </section>
 
         {/* Overview */}
@@ -154,9 +153,7 @@ export default async function CarGuidePage({ params }: Props) {
                   ✓
                 </span>
 
-                <p className="font-medium text-gray-200">
-                  {cost}
-                </p>
+                <p className="font-medium text-gray-200">{cost}</p>
               </div>
             ))}
           </div>
@@ -164,7 +161,6 @@ export default async function CarGuidePage({ params }: Props) {
 
         {/* Financing */}
         <section className="mt-24 overflow-hidden rounded-3xl border border-cyan-500/20 bg-gradient-to-br from-[#13283a] to-[#101827] p-7 sm:p-12">
-
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400">
             Smart Financing
           </p>
@@ -214,8 +210,25 @@ export default async function CarGuidePage({ params }: Props) {
             ← Back to Car Categories
           </Link>
         </div>
-
       </div>
     </main>
+  );
+}
+
+export default function CarGuidePage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen px-4 py-12 text-white">
+          <div className="mx-auto max-w-7xl">
+            <p className="text-center text-gray-400">
+              Loading car guide...
+            </p>
+          </div>
+        </main>
+      }
+    >
+      <CarGuideContent params={params} />
+    </Suspense>
   );
 }

@@ -1,8 +1,12 @@
 const IntroductionToFinancialGuide = () => {
   return (
-    <section className="flex justify-center mx-100 flex-col gap-4">
-      <h1 className="text-3xl mt-30 text-center mb-12 font-bold">Explore Our Financial Guides Your Complete Guide to Smarter Financial Decisions</h1>
-      <p className="text-neutral-400 leading-8">
+    <section className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-12 sm:px-6 sm:py-16 md:px-8 lg:py-20">
+      <h1 className="mb-4 text-center text-2xl font-bold leading-tight sm:mb-6 sm:text-3xl md:text-4xl lg:text-5xl">
+        Explore Our Financial Guides: Your Complete Guide to Smarter Financial
+        Decisions
+      </h1>
+
+      <p className="text-sm leading-7 text-neutral-400 sm:text-base sm:leading-8">
         Welcome to our Financial Guide, your trusted resource for understanding
         money, loans, and important financial decisions. Whether you are
         planning to buy your first home, finance a new car, purchase land, or
@@ -26,4 +30,5 @@ const IntroductionToFinancialGuide = () => {
     </section>
   );
 };
+
 export default IntroductionToFinancialGuide;
