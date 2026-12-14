@@ -5,10 +5,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import MortgageAdvisor from "@/components/MortgageAdvisor";
 
 export default function MortgageCalculator() {
+  const [showAI, setShowAI] = useState(false);
+
   const [price, setPrice] = useState(0);
-  const [deposit, setDeposit] = useState(0);
+  const [depositPercentage, setDepositPercentage] = useState(15);
   const [interest, setInterest] = useState(0);
   const [years, setYears] = useState(0);
 
@@ -23,11 +26,13 @@ export default function MortgageCalculator() {
   const [error, setError] = useState("");
 
   // Mortgage calculations
+  const deposit = price * (depositPercentage / 100);
   const loan = Math.max(0, price - deposit);
 
   const monthlyInterest = (loan * (interest / 100)) / 12;
 
-  const monthlyPrincipal = years > 0 ? loan / (years * 12) : 0;
+  const monthlyPrincipal =
+    years > 0 ? loan / (years * 12) : 0;
 
   const monthlyPayment = monthlyInterest + monthlyPrincipal;
 
@@ -38,7 +43,9 @@ export default function MortgageCalculator() {
     retirementAge > age &&
     retirementAge <= 100;
 
-  const yearsUntilRetirement = validAge ? retirementAge - age : 0;
+  const yearsUntilRetirement = validAge
+    ? retirementAge - age
+    : 0;
 
   const payoffAge = age + years;
 
@@ -122,7 +129,9 @@ export default function MortgageCalculator() {
           type="number"
           min="0"
           value={price}
-          onChange={(e) => setPrice(Math.max(0, Number(e.target.value)))}
+          onChange={(e) =>
+            setPrice(Math.max(0, Number(e.target.value)))
+          }
           className="w-full mt-2 bg-[#08070D] border border-white/10 rounded-xl p-4"
         />
       </div>
@@ -130,16 +139,26 @@ export default function MortgageCalculator() {
       {/* DEPOSIT */}
       <div>
         <label className="text-sm text-neutral-300">
-          Deposit (SEK)
+          Deposit (%)
         </label>
 
         <input
           type="number"
           min="0"
-          value={deposit}
-          onChange={(e) => setDeposit(Math.max(0, Number(e.target.value)))}
+          max="100"
+          step="1"
+          value={depositPercentage}
+          onChange={(e) =>
+            setDepositPercentage(
+              Math.min(100, Math.max(0, Number(e.target.value)))
+            )
+          }
           className="w-full mt-2 bg-[#08070D] border border-white/10 rounded-xl p-4"
         />
+
+        <p className="text-sm text-neutral-400 mt-2">
+          Deposit amount: {money(deposit)}
+        </p>
       </div>
 
       {/* INTEREST RATE */}
@@ -153,7 +172,9 @@ export default function MortgageCalculator() {
           min="0"
           step="0.1"
           value={interest}
-          onChange={(e) => setInterest(Math.max(0, Number(e.target.value)))}
+          onChange={(e) =>
+            setInterest(Math.max(0, Number(e.target.value)))
+          }
           className="w-full mt-2 bg-[#08070D] border border-white/10 rounded-xl p-4"
         />
       </div>
@@ -168,7 +189,9 @@ export default function MortgageCalculator() {
           type="number"
           min="0"
           value={years}
-          onChange={(e) => setYears(Math.max(0, Number(e.target.value)))}
+          onChange={(e) =>
+            setYears(Math.max(0, Number(e.target.value)))
+          }
           className="w-full mt-2 bg-[#08070D] border border-white/10 rounded-xl p-4"
         />
       </div>
@@ -197,7 +220,9 @@ export default function MortgageCalculator() {
               min="0"
               max="100"
               value={age}
-              onChange={(e) => setAge(Math.max(0, Number(e.target.value)))}
+              onChange={(e) =>
+                setAge(Math.max(0, Number(e.target.value)))
+              }
               className="w-full mt-2 bg-[#08070D] border border-white/10 rounded-xl p-4"
             />
           </div>
@@ -213,7 +238,9 @@ export default function MortgageCalculator() {
               max="100"
               value={retirementAge}
               onChange={(e) =>
-                setRetirementAge(Math.max(0, Number(e.target.value)))
+                setRetirementAge(
+                  Math.max(0, Number(e.target.value))
+                )
               }
               className="w-full mt-2 bg-[#08070D] border border-white/10 rounded-xl p-4"
             />
@@ -258,8 +285,8 @@ export default function MortgageCalculator() {
 
           {!validAge && (
             <p className="text-xs text-neutral-500">
-              Enter your current age and expected retirement age to
-              calculate your retirement results.
+              Enter your current age and expected retirement age
+              to calculate your retirement results.
             </p>
           )}
         </div>
@@ -293,6 +320,7 @@ export default function MortgageCalculator() {
 
       {/* PAYMENT BREAKDOWN */}
       <div className="grid grid-cols-2 gap-3">
+
         <div className="bg-white/[0.04] rounded-xl p-4">
           <p className="text-sm text-neutral-400">
             Monthly interest
@@ -314,8 +342,47 @@ export default function MortgageCalculator() {
         </div>
       </div>
 
+      {/* SMARTLOAN AI */}
+      {price > 0 && loan > 0 && years > 0 && (
+        <div className="mt-8 border border-purple-500/20 bg-purple-500/5 rounded-2xl p-5">
+
+          <h2 className="text-xl font-bold text-purple-300">
+            ✨ SmartLoan AI
+          </h2>
+
+          <p className="text-sm text-neutral-400 mt-2 mb-4">
+            Get AI-powered insights about your mortgage and retirement planning.
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setShowAI(!showAI)}
+            className="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl p-4 transition"
+          >
+            {showAI ? "Close SmartLoan AI" : "✨ Analyze my mortgage"}
+          </button>
+
+          {showAI && (
+            <div className="mt-6">
+              <MortgageAdvisor
+                propertyPrice={price}
+                depositAmount={deposit}
+                mortgageAmount={loan}
+                annualInterestRate={interest}
+                loanDurationYears={years}
+                monthlyPayment={monthlyPayment}
+                currentAge={age}
+                retirementAge={retirementAge}
+                remainingBalanceAtRetirement={remainingBalance}
+              />
+            </div>
+          )}
+        </div>
+      )}
+
       {/* SAVE CALCULATION */}
       <div className="mt-8">
+
         <button
           onClick={handleSave}
           disabled={saving}

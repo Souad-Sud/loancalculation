@@ -54,16 +54,16 @@ export default function DownPaymentCalculator() {
       }
       setSaved(true);
     } catch (err) {
-  console.error(err);
-  setError(
-    err instanceof Error
-      ? err.message
-      : "Something went wrong while saving."
-  );
-} finally {
-  setSaving(false);
-}
-};
+      console.error(err);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong while saving.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
 
   return (
     <div className="bg-[#12101B] border border-white/10 rounded-2xl p-6 mt-8">
@@ -159,6 +159,7 @@ export default function DownPaymentCalculator() {
             </Link>
           </div>
         )}
+       
         {error && <p className="text-red-400 text-sm mt-4">{error}</p>}
       </div>
     </div>

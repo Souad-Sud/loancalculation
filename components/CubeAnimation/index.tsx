@@ -1,5 +1,5 @@
 import Link from "next/link";
-import {faces} from "@/data/cube-face";
+import { faces } from "@/data/cube-face";
 
 export default function CubeAnimation() {
   return (

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
@@ -67,6 +68,18 @@ const NavbarContent = () => {
   const accountHref = isAdmin ? "/admin" : "/profile";
   const accountLabel = isAdmin ? "Admin" : "Profile";
 
+  // Hide login and registration links when logged in
+  const filteredLinks = navigationLinks.filter((link) => {
+    if (
+      isLoggedIn &&
+      (link.name === "Log in" || link.name === "Start for free")
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+
   return (
     <nav className="flex w-full items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
       {/* Logo */}
@@ -79,7 +92,7 @@ const NavbarContent = () => {
       {/* Desktop navigation */}
       <div className="hidden lg:block">
         <ul className="flex items-center gap-5 text-sm font-semibold tracking-wider xl:gap-8 xl:text-base">
-          {navigationLinks.map((link, index) => {
+          {filteredLinks.map((link, index) => {
             const isActive = pathname === link.href;
 
             return (
@@ -129,7 +142,7 @@ const NavbarContent = () => {
       {/* Mobile navigation */}
       <div className="block lg:hidden">
         <MobileNavigation
-          links={navigationLinks}
+          links={filteredLinks}
           accountHref={accountHref}
           accountLabel={accountLabel}
           isLoggedIn={isLoggedIn}
