@@ -55,6 +55,15 @@ export default function Profile() {
       setLoading(true);
       setError("");
 
+      // Check whether this tab has an active login session
+      const tabSession = sessionStorage.getItem("loan-calculation-tab-session");
+
+      if (tabSession !== "active") {
+        await supabase.auth.signOut();
+        router.replace("/auth/login");
+        return;
+      }
+
       const {
         data: { user },
         error: authError,
@@ -399,7 +408,7 @@ export default function Profile() {
   }
 
   return (
-   <main className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-white px-4 py-10">
+    <main className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-white px-4 py-10">
       <div className="mx-auto max-w-5xl">
         <ProfileHeader
           email={email}

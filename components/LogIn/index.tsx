@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -38,6 +37,9 @@ export default function LogIn() {
 
       if (adminError) throw adminError;
 
+      // Mark this browser tab as an active login session
+      sessionStorage.setItem("loan-calculation-tab-session", "active");
+
       if (admin) {
         router.replace("/admin");
       } else {
@@ -45,10 +47,10 @@ export default function LogIn() {
       }
 
       router.refresh();
+
+      router.refresh();
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Login failed."
-      );
+      setError(err instanceof Error ? err.message : "Login failed.");
     } finally {
       setLoading(false);
     }
@@ -61,9 +63,7 @@ export default function LogIn() {
     <main className="flex min-h-screen items-center justify-center bg-[#08070D] px-6">
       <div className="w-full max-w-3xl">
         <div className="mb-9 text-center">
-          <h1 className="text-3xl font-bold text-white">
-            Welcome back
-          </h1>
+          <h1 className="text-3xl font-bold text-white">Welcome back</h1>
           <p className="mt-3 text-sm text-neutral-400">
             Log in to access your account.
           </p>
