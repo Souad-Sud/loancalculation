@@ -469,9 +469,9 @@ export default function Profile() {
           onDelete={(id: string) => deleteCalculation("mortgage", id)}
         />
 
-        <footer className="pt-4 text-center text-sm text-gray-400">
+        <p className="pt-4 text-center text-sm text-gray-400">
           Your calculations are private and only visible to you.
-        </footer>
+        </p>
       </div>
 
       <EditCalculationModal
