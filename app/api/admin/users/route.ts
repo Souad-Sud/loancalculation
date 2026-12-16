@@ -1,10 +1,10 @@
-
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
-import { connection } from "next/server";
 
 export async function GET() {
+  await connection();
+
   try {
     // Tell Next.js to wait for an incoming request
     // before accessing request-specific information.
