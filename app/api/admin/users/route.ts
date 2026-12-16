@@ -2,10 +2,13 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
+import { connection } from "next/server";
 
-export const dynamic = "force-dynamic";
 export async function GET() {
   try {
+    // Tell Next.js to wait for an incoming request
+    // before accessing request-specific information.
+    await connection();
     // Verify logged-in user
     const supabase = await createClient();
 
