@@ -14,12 +14,12 @@ export const navigationLinks: NavigationLink[] = [
   },
   {
     href: "/financial-guide",
-    name: "Financial Guides",
+    name: "Financial Guide",
     className: "transition-colors hover:text-neutral-950",
   },
   {
-    href: "/tax-calculator",
-    name: "Tax Calculator",
+    href: "/tax-guide",
+    name: "Tax Guide",
     className: "transition-colors hover:text-neutral-950",
   },
   {
@@ -29,7 +29,7 @@ export const navigationLinks: NavigationLink[] = [
   },
   {
     href: "/auth/login",
-    name: "Log in",
+    name: "Log In",
     className:
       "rounded-full border border-purple-300 px-5 py-2.5 text-purple-300 transition-all hover:bg-purple-300/10 hover:text-purple-200",
   },

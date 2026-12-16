@@ -94,7 +94,7 @@ export const MobileNavigation = ({
                           }`
                     }
                   >
-                    <span>{link.name}</span>
+                    <span className="uppercase tracking-wide">{link.name}</span>
                     {isCalculator && <span aria-hidden="true">↗</span>}
                   </Link>
                 </li>

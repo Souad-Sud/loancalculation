@@ -1,4 +1,4 @@
-import DownPaymentCalculator from "@/components/DashboardLinks/DownPaymentCalculator";
+import DownPaymentContent from "@/components/DashboardContent/DownPayment/DownPaymentContent";
 import Link from "next/link";
 
 export default function DownPaymentPage() {
@@ -9,15 +9,13 @@ export default function DownPaymentPage() {
           ← Back to dashboard
         </Link>
 
-        <h1 className="text-3xl font-bold mt-8">
-          Down Payment
-        </h1>
+        <h1 className="text-3xl font-bold mt-8">Down Payment</h1>
 
         <p className="text-neutral-400 mt-2">
           Calculate how much money you need to put down for your home.
         </p>
 
-        <DownPaymentCalculator />
+        <DownPaymentContent />
       </div>
     </main>
   );
