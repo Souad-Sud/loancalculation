@@ -4,7 +4,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { CurrencyProvider } from "@/context/CurrencyContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -35,11 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <CurrencyProvider>
-          <Header />
-          {children}
-          <Footer />
-        </CurrencyProvider>
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   );
